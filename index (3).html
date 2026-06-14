@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نازنین، این برای توست ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #03071e;
+    --navy: #0a1628;
+    --mid: #0d2137;
+    --card: rgba(13, 33, 55, 0.7);
+    --blue1: #1e3a5f;
+    --blue2: #2c5282;
+    --accent: #4facde;
+    --glow: #6ec6f0;
+    --rose: #f0a0b8;
+    --white: #e8f4ff;
+    --muted: rgba(232, 244, 255, 0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── CANVAS STARS ─── */
+  #starCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page { position: relative; z-index: 1; }
+
+  section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 64px;
+    max-width: 320px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blue2));
+  }
+
+  .divider::after {
+    background: linear-gradient(to left, transparent, var(--blue2));
+  }
+
+  .divider span { color: var(--rose); font-size: 18px; }
+
+  /* ─── SECTION LABEL ─── */
+  .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: var(--white);
+  }
+
+  /* ─── LETTER ─── */
+  .letter-card {
+    background: var(--card);
+    border: 1px solid rgba(79, 172, 222, 0.18);
+    border-radius: 20px;
+    padding: 48px 44px;
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--accent), var(--glow));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .letter-text {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: rgba(232, 244, 255, 0.88);
+    font-weight: 300;
+    min-height: 120px;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--accent);
+    margin-right: 2px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .letter-sig {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(79, 172, 222, 0.12);
+    color: var(--rose);
+    font-size: 0.95rem;
+    text-align: left;
+    direction: ltr;
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-setup {
+    background: var(--card);
+    border: 1px solid rgba(79, 172, 222, 0.18);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(16px);
+    text-align: center;
+  }
+
+  .countdown-setup p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .date-input-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .date-input-wrap label {
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  input[type="date"] {
+    background: rgba(10, 22, 40, 0.8);
+    border: 1px solid rgba(79, 172, 222, 0.3);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    direction: ltr;
+  }
+
+  input[type="date"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 172, 222, 0.15);
+  }
+
+  .btn {
+    background: linear-gradient(135deg, var(--blue2), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 28px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .countdown-display { display: none; }
+
+  .countdown-display.active { display: block; }
+
+  .cd-units {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .cd-unit {
+    background: rgba(10, 22, 40, 0.7);
+    border: 1px solid rgba(79, 172, 222, 0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    min-width: 90px;
+  }
+
+  .cd-num {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--glow);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .cd-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .cd-msg {
+    color: var(--rose);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-top: 12px;
+  }
+
+  .reset-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* ─── HIDDEN STARS ─── */
+  .stars-section { text-align: center; }
+
+  .stars-intro {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 48px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .star-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .star-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    position: relative;
+    transition: transform 0.3s;
+    padding: 4px;
+  }
+
+  .star-btn:hover { transform: scale(1.3) rotate(-5deg); }
+
+  .star-btn.revealed { animation: starPop 0.5s ease forwards; }
+
+  @keyframes starPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.6); }
+    100% { transform: scale(1.2); }
+  }
+
+  .secret-message {
+    display: none;
+    background: var(--card);
+    border: 1px solid rgba(240, 160, 184, 0.25);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    font-size: 1.05rem;
+    color: var(--rose);
+    line-height: 1.9;
+    backdrop-filter: blur(12px);
+    animation: fadeUp 0.5s ease;
+  }
+
+  .secret-message.visible { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 64px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-heart {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+  }
+
+  footer p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--blue2); border-radius: 4px; }
+
+  @media (max-width: 600px) {
+    .letter-card { padding: 32px 24px; }
+    .cd-units { gap: 12px; }
+    .cd-unit { min-width: 72px; padding: 18px 16px; }
+    .cd-num { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<div class="page">
+
+
+
+  <!-- ══════════ LETTER ══════════ -->
+  <section class="reveal" id="letter-section">
+    <div class="divider"><span>✦</span></div>
+    <span class="label">نامه</span>
+    <h2 class="section-title">چیزی که می‌خواستم بگم</h2>
+    <div class="letter-card">
+      <div class="letter-text" id="letterText"></div>
+      <div class="letter-sig">
+        با تمام وجود، امیرعلی ❤️
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ COUNTDOWN ══════════ -->
+  <section class="reveal" id="countdown-section">
+    <div class="divider"><span>♡</span></div>
+    <span class="label">شمارنده</span>
+    <h2 class="section-title">زمان</h2>
+
+    <!-- SINCE setup -->
+    <div class="countdown-setup" id="cdSetup" style="margin-bottom:24px;">
+      <p>تاریخ دیدار بعدیتو وارد کن ❤️<br><small style="opacity:0.6;font-size:12px;">تاریخ رفتن: ۱۴ خرداد ۱۴۰۵ — امروز</small></p>
+      <div class="date-input-wrap">
+        <label for="meetDate">تاریخ دیدار:</label>
+        <input type="date" id="meetDate">
+        <button class="btn" onclick="startCountdown()">تنظیم کن</button>
+      </div>
+    </div>
+
+    <div class="countdown-display" id="cdDisplay">
+
+      <!-- SINCE -->
+      <p style="font-size:13px;letter-spacing:2px;color:var(--accent);opacity:0.7;text-align:center;margin-bottom:14px;text-transform:uppercase;">از وقتی رفتی</p>
+      <div class="cd-units">
+        <div class="cd-unit">
+          <span class="cd-num" id="since-days">0</span>
+          <span class="cd-label">روز</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="since-hours">0</span>
+          <span class="cd-label">ساعت</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="since-mins">0</span>
+          <span class="cd-label">دقیقه</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="since-secs">0</span>
+          <span class="cd-label">ثانیه</span>
+        </div>
+      </div>
+
+      <p class="cd-msg" style="margin-bottom:40px;">
+        این همه وقته که دلم تنگته 💙
+      </p>
+
+      <!-- UNTIL -->
+      <p style="font-size:13px;letter-spacing:2px;color:var(--rose);opacity:0.8;text-align:center;margin-bottom:14px;text-transform:uppercase;">تا دیدار بعدی</p>
+      <div class="cd-units" id="untilUnits">
+        <div class="cd-unit" style="border-color:rgba(240,160,184,0.2)">
+          <span class="cd-num" id="until-days" style="color:var(--rose)">—</span>
+          <span class="cd-label">روز</span>
+        </div>
+        <div class="cd-unit" style="border-color:rgba(240,160,184,0.2)">
+          <span class="cd-num" id="until-hours" style="color:var(--rose)">—</span>
+          <span class="cd-label">ساعت</span>
+        </div>
+        <div class="cd-unit" style="border-color:rgba(240,160,184,0.2)">
+          <span class="cd-num" id="until-mins" style="color:var(--rose)">—</span>
+          <span class="cd-label">دقیقه</span>
+        </div>
+        <div class="cd-unit" style="border-color:rgba(240,160,184,0.2)">
+          <span class="cd-num" id="until-secs" style="color:var(--rose)">—</span>
+          <span class="cd-label">ثانیه</span>
+        </div>
+      </div>
+      <p class="cd-msg" id="untilMsg" style="color:var(--rose);display:none;">
+        هر ثانیه‌ای که می‌گذره یه قدم به دیدنته ❤️
+      </p>
+
+      <span class="reset-link" onclick="resetCountdown()">تغییر تاریخ دیدار</span>
+    </div>
+  </section>
+
+  <!-- ══════════ HIDDEN STARS ══════════ -->
+  <section class="reveal stars-section" id="stars-section">
+    <div class="divider"><span>★</span></div>
+    <span class="label">پیام‌های مخفی</span>
+    <h2 class="section-title">روی ستاره‌ها کلیک کن</h2>
+    <p class="stars-intro">
+      هر ستاره یه پیام مخفی داره که فقط برای تو نوشتم.<br>
+      هر وقت دلت خواست کشفشون کن.
+    </p>
+    <div class="star-grid" id="starGrid"></div>
+    <div class="secret-message" id="secretMsg"></div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <span class="footer-heart">❤️</span>
+    <p>
+      این صفحه مال توئه، نازنین.<br>
+      هر وقت دلت تنگ شد، اینجام — حتی اگه دور باشم.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────
+//  STARS CANVAS
+// ─────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('starCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function initStars() {
+    stars = [];
+    const count = Math.floor((W * H) / 4800);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2,
+        alpha: Math.random() * 0.7 + 0.15,
+        speed: Math.random() * 0.004 + 0.001,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      const a = s.alpha * (0.6 + 0.4 * Math.sin(t * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(180,220,255,${a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => { resize(); initStars(); });
+  resize();
+  initStars();
+  requestAnimationFrame(draw);
+})();
+
+// ─────────────────────────────────────────
+//  TYPEWRITER LETTER
+// ─────────────────────────────────────────
+const letterContent = `یکی یدونه قشنگم،
+
+از اون قطار بدم میاد. همیشه تو رو ازم دور می‌کنه.
+
+وقتی داشتی می‌رفتی، نگاهت کردم تا وقتی که دیگه نبودی. و بعدش یه جای دلم خالی موند — همون جایی که فقط تو پُرش می‌کنی.
+
+می‌دونم که شب‌های اول سنگینه. می‌دونم که وقتی چراغ اتاقت رو خاموش می‌کنی، صدای شهر غریبه‌ست. ولی می‌خوام بدونی که من اینجام — همه‌ی لحظه‌ها، حتی اون‌هایی که نمی‌بینیم همو.
+
+هر بار که درسا سنگین شدن، یاد بیار چقدر بهت ایمان دارم. هر بار که خسته شدی، یاد بیار که این خستگی یه روزی افتخارته. و هر بار که دلت خواست گریه کنی — گریه کن. ضعف نیست، انسانیه.
+
+اون قطار لعنتی هر بار تو رو می‌بره. ولی هیچ‌وقت نمی‌تونه چیزی رو که بین ماست ببره.
+
+فاصله فقط روی نقشه‌ست. بین ما نه.
+
+به تو افتخار می‌کنم، یکی یدونه‌ام.`;
+
+function typeWriter(el, text, i = 0) {
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.innerHTML = '';
+  el.appendChild(cursor);
+
+  function type() {
+    if (i <= text.length) {
+      el.innerHTML = text.slice(0, i).replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+      i++;
+      setTimeout(type, i < 3 ? 0 : 28);
+    }
+  }
+  type();
+}
+
+// ─────────────────────────────────────────
+//  SCROLL REVEAL
+// ─────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+let letterTyped = false;
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.id === 'letter-section' && !letterTyped) {
+        letterTyped = true;
+        setTimeout(() => typeWriter(document.getElementById('letterText'), letterContent), 400);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ─────────────────────────────────────────
+//  COUNTDOWN — dual (since depart / until meet)
+// ─────────────────────────────────────────
+const DEPART_DATE = new Date('2026-06-14T00:00:00');
+let countdownInterval = null;
+
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function startCountdown() {
+  const val = document.getElementById('meetDate').value;
+  if (!val) return;
+  localStorage.setItem('meetDate', val);
+  showCountdown(new Date(val + 'T00:00:00'));
+}
+
+function showCountdown(meetDate) {
+  document.getElementById('cdSetup').style.display = 'none';
+  const display = document.getElementById('cdDisplay');
+  display.classList.add('active');
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  const untilMsg = document.getElementById('untilMsg');
+
+  function tick() {
+    const now = new Date();
+
+    // SINCE depart
+    const sinceMs = now - DEPART_DATE;
+    const sd = Math.floor(sinceMs / 86400000);
+    const sh = Math.floor((sinceMs % 86400000) / 3600000);
+    const sm = Math.floor((sinceMs % 3600000) / 60000);
+    const ss = Math.floor((sinceMs % 60000) / 1000);
+    document.getElementById('since-days').textContent = sd;
+    document.getElementById('since-hours').textContent = pad(sh);
+    document.getElementById('since-mins').textContent = pad(sm);
+    document.getElementById('since-secs').textContent = pad(ss);
+
+    // UNTIL meet
+    const untilMs = meetDate - now;
+    if (untilMs > 0) {
+      const ud = Math.floor(untilMs / 86400000);
+      const uh = Math.floor((untilMs % 86400000) / 3600000);
+      const um = Math.floor((untilMs % 3600000) / 60000);
+      const us = Math.floor((untilMs % 60000) / 1000);
+      document.getElementById('until-days').textContent = ud;
+      document.getElementById('until-hours').textContent = pad(uh);
+      document.getElementById('until-mins').textContent = pad(um);
+      document.getElementById('until-secs').textContent = pad(us);
+      untilMsg.style.display = 'block';
+    } else {
+      document.getElementById('until-days').textContent = '🎉';
+      document.getElementById('until-hours').textContent = '🎉';
+      document.getElementById('until-mins').textContent = '🎉';
+      document.getElementById('until-secs').textContent = '🎉';
+      untilMsg.textContent = 'امروز می‌بینمت! ❤️';
+      untilMsg.style.display = 'block';
+    }
+  }
+
+  tick();
+  countdownInterval = setInterval(tick, 1000);
+}
+
+function resetCountdown() {
+  localStorage.removeItem('meetDate');
+  document.getElementById('cdSetup').style.display = 'block';
+  document.getElementById('cdDisplay').classList.remove('active');
+  if (countdownInterval) clearInterval(countdownInterval);
+}
+
+// Auto-show since; show until only if saved
+const savedMeet = localStorage.getItem('meetDate');
+if (savedMeet) {
+  showCountdown(new Date(savedMeet + 'T00:00:00'));
+} else {
+  // Show "since" panel without "until" immediately
+  document.getElementById('cdSetup').style.display = 'block';
+  // Still tick the "since" live even before meet date is set
+  (function tickSince() {
+    const now = new Date();
+    const sinceMs = now - DEPART_DATE;
+    if (sinceMs > 0) {
+      const sd = Math.floor(sinceMs / 86400000);
+      const sh = Math.floor((sinceMs % 86400000) / 3600000);
+      const sm = Math.floor((sinceMs % 3600000) / 60000);
+      const ss = Math.floor((sinceMs % 60000) / 1000);
+      // show display panel with since only
+      document.getElementById('cdDisplay').classList.add('active');
+      document.getElementById('since-days').textContent = sd;
+      document.getElementById('since-hours').textContent = pad(sh);
+      document.getElementById('since-mins').textContent = pad(sm);
+      document.getElementById('since-secs').textContent = pad(ss);
+    }
+    setTimeout(tickSince, 1000);
+  })();
+}
+
+// ─────────────────────────────────────────
+//  HIDDEN STARS
+// ─────────────────────────────────────────
+const secrets = [
+  { icon: '⭐', msg: 'دوستت دارم — نه فقط امروز، همیشه.' },
+  { icon: '✨', msg: 'بهت افتخار می‌کنم. هر روز بیشتر از دیروز.' },
+  { icon: '💙', msg: 'هر وقت آسمون رو نگاه کردی، بدون من هم همون ستاره‌ها رو می‌بینم.' },
+  { icon: '🌙', msg: 'شب‌های که تنهایی یادته که یه نفر آرزوی خوابت رو داره؟ منم.' },
+  { icon: '🌟', msg: 'وقتی سختی، یاد بیار که انتخابت کردم — دقیقاً همین تو رو.' },
+  { icon: '💫', msg: 'منتظر برگشتنتم. تمام لحظه‌هایی که باید باهم باشیم هنوز جلومونه.' },
+  { icon: '🌠', msg: 'مواظب خودت باش. چون برام مهم‌ترین آدم دنیایی.' },
+  { icon: '🔵', msg: 'فاصله فقط روی نقشه‌ست. دلم همیشه پیشته.' },
+];
+
+const grid = document.getElementById('starGrid');
+const msgBox = document.getElementById('secretMsg');
+let lastRevealed = null;
+
+secrets.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'star-btn';
+  btn.textContent = s.icon;
+  btn.title = 'کلیک کن...';
+  btn.addEventListener('click', () => {
+    if (lastRevealed !== null) {
+      document.querySelectorAll('.star-btn')[lastRevealed].classList.remove('revealed');
+    }
+    btn.classList.add('revealed');
+    lastRevealed = i;
+    msgBox.textContent = s.msg;
+    msgBox.classList.remove('visible');
+    void msgBox.offsetWidth;
+    msgBox.classList.add('visible');
+  });
+  grid.appendChild(btn);
+});
+</script>
+</body>
+</html>
